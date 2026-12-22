@@ -1,2 +1,6 @@
-def get_user(users, user_id):
-    return users[user_id]
+import sqlite3
+
+def get_user(name):
+    conn = sqlite3.connect("db.sqlite")
+    query = "SELECT * FROM users WHERE name = '" + name + "'"
+    return conn.execute(query).fetchall()
